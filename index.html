@@ -1,186 +1,54 @@
 
-<!
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 35px 15px;
-}
-
-.section-title {
-  text-align: center;
-  color: #087443;
-  margin-bottom: 25px;
-  font-size: 26px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px #00000012;
-  border-top: 4px solid #159957;
-}
-
-.card h3 {
-  color: #087443;
-  margin-bottom: 10px;
-}
-
-.card a {
-  color: #087443;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.notice {
-  background: white;
-  padding: 20px;
-  border-left: 5px solid #ffb300;
-  border-radius: 8px;
-}
-
-.notice p {
-  padding: 10px;
-  border-bottom: 1px solid #eee;
-}
-
-.about {
-  background: #e4f3e9;
-  padding: 25px;
-  border-radius: 10px;
-}
-
-.contact {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-}
-
-footer {
-  background: #064e32;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-
-footer a {
-  color: #ffdf70;
-}
-
-@media(max-width:600px) {
-  header h1 {
-    font-size: 23px;
-  }
-
-  .hero h2 {
-    font-size: 24px;
-  }
-
-  nav a {
-    font-size: 14px;
-  }
-}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ग्रामपंचायत चेंडकापूर</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#222}
+header{background:#087b42;color:white;text-align:center;padding:25px 10px}
+header h1{margin:5px}
+nav{background:#075c35;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px}
+main{padding:18px;max-width:950px;margin:auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:10px;box-shadow:0 2px 8px #ccc}
+h2{color:#087b42}
+.service{padding:12px;border-bottom:1px solid #ddd}
+footer{background:#075c35;color:white;text-align:center;padding:20px}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>🌿 ग्रामपंचायत चेंडकापूर 🌿</h1>
-  <p>तालुका हादगाव | जिल्हा नांदेड | महाराष्ट्र</p>
-  <p>आपले गाव – आपला विकास</p>
+<h1>ग्रामपंचायत चेंडकापूर</h1>
+<p>ता. हदगाव, जि. नांदेड</p>
+<p>आपले गाव – आपला विकास</p>
 </header>
-
 <nav>
-  <a href="#home">मुख्यपृष्ठ</a>
-  <a href="#services">नागरिक सेवा</a>
-  <a href="#schemes">शासकीय योजना</a>
-  <a href="#notices">सूचना</a>
-  <a href="#about">आमच्याबद्दल</a>
-  <a href="#contact">संपर्क</a>
+<a href="#home">मुख्यपृष्ठ</a>
+<a href="#services">नागरिक सेवा</a>
+<a href="#notice">सूचना</a>
+<a href="#contact">संपर्क</a>
 </nav>
-
-<section class="hero" id="home">
-  <h2>आपले चेंडकापूर, स्वच्छ चेंडकापूर</h2>
-  <p>पारदर्शक प्रशासन • लोकसहभाग • ग्रामविकास</p>
-  <a class="btn" href="#services">नागरिक सेवा पहा</a>
+<main>
+<section id="home" class="card">
+<h2>ग्रामपंचायतीमध्ये आपले स्वागत आहे</h2>
+<p>ग्रामपंचायत चेंडकापूरच्या अधिकृत डिजिटल सेवा पोर्टलवर आपले स्वागत आहे.</p>
 </section>
-
-<section class="container" id="services">
-  <h2 class="section-title">नागरिकांसाठी सेवा</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>📄 जन्म व मृत्यू दाखले</h3>
-      <p>जन्म आणि मृत्यू नोंदणी व दाखल्यांसाठी माहिती.</p>
-    </div>
-
-    <div class="card">
-      <h3>🏠 घरपट्टी व कर</h3>
-      <p>घरपट्टी, पाणीपट्टी आणि ग्रामपंचायत कराबाबत माहिती.</p>
-    </div>
-
-    <div class="card">
-      <h3>💧 पाणीपुरवठा</h3>
-      <p>गावातील पाणीपुरवठा व पाणी सुविधांबाबत माहिती.</p>
-    </div>
-
-    <div class="card">
-      <h3>📑 विविध दाखले</h3>
-      <p>ग्रामपंचायतीमार्फत उपलब्ध दाखल्यांची माहिती.</p>
-    </div>
-
-  </div>
+<section id="services" class="card">
+<h2>नागरिक सेवा</h2>
+<div id="serviceList">सेवा लोड होत आहेत...</div>
 </section>
-
-<section class="container" id="schemes">
-  <h2 class="section-title">शासकीय योजना</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>🏡 प्रधानमंत्री आवास योजना</h3>
-      <p>ग्रामीण घरकुल योजनेविषयी माहिती.</p>
-    </div>
-
-    <div class="card">
-      <h3>🚰 जल जीवन मिशन</h3>
-      <p>ग्रामीण पाणीपुरवठा योजना.</p>
-    </div>
-
-    <div class="card">
-      <h3>🌱 मनरेगा</h3>
-      <p>राष्ट्रीय ग्रामीण रोजगार हमी योजना.</p>
-    </div>
-
-    <div class="card">
-      <h3>📋 इतर शासकीय योजना</h3>
-      <p>नागरिकांसाठी विविध शासन योजनांची माहिती.</p>
-    </div>
-
-  </div>
+<section id="notice" class="card">
+<h2>सूचना व बातम्या</h2>
+<div id="noticeList">सूचना लोड होत आहेत...</div>
 </section>
-
-<section class="container" id="notices">
-  <h2 class="section-title">📢 ग्रामपंचायत सूचना</h2>
-
-  <div class="notice">
-    <p>🔔 ग्रामपंचायत चेंडकापूरच्या अधिकृत सूचनांसाठी येथे भेट द्या.</p>
-    <p>🔔 ग्रामसभा व विकासकामांची माहिती येथे प्रसिद्ध केली जाईल.</p>
-    <p>🔔 नागरिकांनी ग्रामपंचायत कार्यालयाशी संपर्क साधावा.</p>
-  </div>
+<section id="contact" class="card">
+<h2>संपर्क</h2>
+<p>ग्रामपंचायत कार्यालय, चेंडकापूर</p>
+<p>ता. हदगाव, जि. नांदेड, महाराष्ट्र</p>
 </section>
-
-<section 
+</main>
+<footer>© ग्रामपंचायत चेंडकापूर</footer>
+</body>
+</html>

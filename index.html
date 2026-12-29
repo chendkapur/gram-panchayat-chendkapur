@@ -6,58 +6,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ग्रामपंचायत चेंडकापूर</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f2;color:#222}
-header{background:#087b42;color:white;text-align:center;padding:25px 10px}
-header h1{margin:5px}
-nav{background:#075c35;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px}
-main{padding:18px;max-width:950px;margin:auto}
-.card{background:white;padding:18px;margin:14px 0;border-radius:10px;box-shadow:0 2px 8px #ccc}
-h2{color:#087b42}
-.service{padding:12px;border-bottom:1px solid #ddd}
-footer{background:#075c35;color:white;text-align:center;padding:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#222}
+header{background:#087443;color:white;text-align:center;padding:25px 10px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+nav{background:#075b37;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
+section{background:white;margin:15px auto;padding:20px;border-radius:10px;max-width:950px}
+h2{color:#087443;border-bottom:2px solid #087443;padding-bottom:8px}
+.item{background:#f0f8f3;padding:13px;margin:10px 0;border-left:4px solid #087443;border-radius:5px}
+footer{background:#075b37;color:white;text-align:center;padding:20px;margin-top:25px}
+button{background:#087443;color:white;padding:10px 16px;border:0;border-radius:5px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ग्रामपंचायत चेंडकापूर</h1>
 <p>ता. हदगाव, जि. नांदेड</p>
-<p>आपले गाव – आपला विकास</p>
+<p>आपले गाव, आपला विकास</p>
 </header>
+
 <nav>
 <a href="#home">मुख्यपृष्ठ</a>
-<a href="#services">नागरिक सेवा</a>
-<a href="#notice">सूचना</a>
+<a href="#services">ग्रामपंचायत सेवा</a>
+<a href="#notices">सूचना</a>
 <a href="#contact">संपर्क</a>
 </nav>
-<main>
-<section id="home" class="card">
-<h2>ग्रामपंचायतीमध्ये आपले स्वागत आहे</h2>
-<p>ग्रामपंचायत चेंडकापूरच्या अधिकृत डिजिटल सेवा पोर्टलवर आपले स्वागत आहे.</p>
+
+<section id="home">
+<h2>ग्रामपंचायत चेंडकापूरमध्ये आपले स्वागत आहे</h2>
+<p>ग्रामपंचायतीच्या विविध सेवा, सूचना आणि नागरिकांसाठी आवश्यक माहिती आता एका ठिकाणी उपलब्ध.</p>
 </section>
-<section id="services" class="card">
-<h2>नागरिक सेवा</h2>
+
+<section id="services">
+<h2>ग्रामपंचायत सेवा</h2>
 <div id="serviceList">सेवा लोड होत आहेत...</div>
 </section>
-<section id="notice" class="card">
-<h2>सूचना व बातम्या</h2>
+
+<section id="notices">
+<h2>नवीन सूचना</h2>
 <div id="noticeList">सूचना लोड होत आहेत...</div>
 </section>
-<section id="contact" class="card">
-<h2>संपर्क</h2>
-<p>ग्रामपंचायत कार्यालय, चेंडकापूर</p>
-<p>ता. हदगाव, जि. नांदेड, महाराष्ट्र</p>
-</section>
-</main>
-<footer>© ग्रामपंचायत चेंडकापूर</footer>
-  // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+<section id="contact">
+<h2>संपर्क</h2>
+<p><b>ग्रामपंचायत:</b> चेंडकापूर</p>
+<p><b>तालुका:</b> हदगाव</p>
+<p><b>जिल्हा:</b> नांदेड</p>
+<p><b>संपर्क क्रमांक:</b> ग्रामपंचायतीकडून अद्ययावत केला जाईल.</p>
+</section>
+
+<footer>
+<p>© ग्रामपंचायत चेंडकापूर</p>
+<p>डिजिटल ग्रामपंचायत</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {
+ getFirestore, collection, getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// येथे Firebase Console मधील तुझाच Config ठेव
 const firebaseConfig = {
   apiKey: "AIzaSyCjNdnGQ6FZXIVRoBwf47TKwQ0teSsAm4I",
   authDomain: "gram-panchayat-chendkapur.firebaseapp.com",
@@ -69,8 +81,60 @@ const firebaseConfig = {
   measurementId: "G-T7LW7W0E8G"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+async function loadServices(){
+ const box = document.getElementById("serviceList");
+ try{
+  const snapshot = await getDocs(collection(db,"services"));
+  box.innerHTML = "";
+  if(snapshot.empty){
+   box.textContent = "सध्या सेवा उपलब्ध नाहीत.";
+   return;
+  }
+  snapshot.forEach(doc=>{
+   const data = doc.data();
+   const div = document.createElement("div");
+   div.className = "item";
+   div.textContent = data.name || "सेवा";
+   box.appendChild(div);
+  });
+ }catch(error){
+  box.textContent = "सेवा लोड होऊ शकल्या नाहीत. कृपया नंतर प्रयत्न करा.";
+  console.error(error);
+ }
+}
+
+async function loadNotices(){
+ const box = document.getElementById("noticeList");
+ try{
+  const snapshot = await getDocs(collection(db,"notices"));
+  box.innerHTML = "";
+  if(snapshot.empty){
+   box.textContent = "सध्या नवीन सूचना नाहीत.";
+   return;
+  }
+  snapshot.forEach(doc=>{
+   const data = doc.data();
+   const div = document.createElement("div");
+   div.className = "item";
+   const title = document.createElement("h3");
+   title.textContent = data.title || "सूचना";
+   const message = document.createElement("p");
+   message.textContent = data.message || "";
+   div.append(title,message);
+   box.appendChild(div);
+  });
+ }catch(error){
+  box.textContent = "सूचना लोड होऊ शकल्या नाहीत. कृपया नंतर प्रयत्न करा.";
+  console.error(error);
+ }
+}
+
+loadServices();
+loadNotices();
+</script>
+
 </body>
 </html>
